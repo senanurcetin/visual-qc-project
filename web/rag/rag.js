@@ -34,12 +34,17 @@ function renderKpis(d) {
         `<div class="kpi"><dt>${k}</dt><dd>${v}<small>${sub}</small></dd></div>`).join("");
 }
 
+// Where the published answers were generated. Read from the artifact so the copy follows the selected model.
+function generatorRunsOnNim(d) {
+    return d.generation.generators[d.generation.selected_generator].provider === "nim";
+}
+
 function renderSteps(d) {
     const s = d.summary;
     const c = d.corpus;
     $("step-chunk").textContent = `${c.articles.length} Wikipedia articles on steel making, surface defects, corrosion, inspection and SPC are split into ${c.passages} section-aware passages of ~140 words.`;
     $("step-embed").textContent = `${s.embedding_model.split("/").pop()} turns each passage into a ${s.dimensions}-dimensional vector; passages with similar meaning land close together. The vectors are stored in a Chroma vector database.`;
-    $("step-answer").textContent = `The question is embedded the same way, Chroma returns the ${d.samples.top_k} nearest passages, and ${s.generator.split("/").pop()} answers from them with citations. Everything runs locally; no paid API.`;
+    $("step-answer").textContent = `The question is embedded the same way, Chroma returns the ${d.samples.top_k} nearest passages, and ${s.generator.split("/").pop()} answers from them with citations. ${generatorRunsOnNim(d) ? "Chunking, embedding and search run locally; the answers come from a hosted model on NVIDIA NIM (free tier)." : "Everything runs locally; no paid API."}`;
 }
 
 function renderLegend(d) {
@@ -165,7 +170,7 @@ function renderMethod(d) {
         <article class="card"><h3>Method</h3><ul>
             <li>Knowledge base: ${d.corpus.articles.length} English Wikipedia articles (${esc(d.corpus.license)}), pinned to revision ids, max ${d.corpus.max_passages_per_article} passages per article.</li>
             <li>Retrievers compared: TF-IDF keyword baseline and three sentence-embedding models; the best MRR@10 is indexed in Chroma (HNSW, cosine). Chroma matched exact search on ${pct(s.chroma_exact_agreement_top_k)} of queries.</li>
-            <li>Answers: ${esc(s.generator)} run locally with greedy decoding; the example questions are precomputed, so no API key sits in this page.</li>
+            <li>Answers: ${esc(s.generator)} ${generatorRunsOnNim(d) ? "called on NVIDIA NIM (hosted)" : "run locally"} with greedy decoding; the example questions are precomputed, so no API key sits in this page.</li>
             <li>Faithfulness: ${esc(s.nli_model)} scores each answer sentence against 1–3 sentence windows of the retrieved passages; a sentence counts as supported at entailment ≥ ${g.entailment_threshold}.</li>
             <li>Map: UMAP (cosine, 15 neighbours, min_dist 0.4) fitted on passage vectors; questions are placed with the same fitted transform.</li>
         </ul></article>

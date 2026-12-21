@@ -5,7 +5,7 @@ import numpy as np
 from analysis.rag import metrics as M
 from analysis.rag.chunking import chunk_sections, split_sections, strip_math
 from main import app
-from rag_demo import load_rag_artifacts
+from rag_demo import WEB_DIR, load_rag_artifacts
 
 
 class MetricTests(unittest.TestCase):
@@ -97,6 +97,24 @@ class RagArtifactTests(unittest.TestCase):
         best = max(gen["by_config"].values(), key=lambda c: c["mean_faithfulness"])
         self.assertEqual(f"{best['generator']}/{best['prompt']}", gen["selected_config"])
         self.assertEqual(set(gen["closed_book_by_generator"]), set(gen["generators"]))
+
+
+class GeneratorWordingTests(unittest.TestCase):
+    """The page must say where the published answers were generated, whichever generator is selected."""
+
+    def test_selected_generator_matches_the_name_on_the_page(self):
+        data = load_rag_artifacts()
+        generation = data["generation"]
+        selected = generation["generators"][generation["selected_generator"]]
+        self.assertEqual(selected["name"], data["summary"]["generator"])
+
+    def test_local_claims_depend_on_the_selected_provider(self):
+        script = (WEB_DIR / "rag.js").read_text(encoding="utf-8")
+        claims = [line for line in script.splitlines() if "Everything runs locally" in line or "run locally with" in line
+                  or '"run locally"' in line]
+        self.assertEqual(len(claims), 2)
+        for line in claims:
+            self.assertIn("generatorRunsOnNim(d) ?", line)
 
 
 class RagRouteTests(unittest.TestCase):
