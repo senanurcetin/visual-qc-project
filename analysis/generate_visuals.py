@@ -110,7 +110,7 @@ fracs   = [0.0] + [b["review_fraction"] for b in budgets]
 capture = [0.0] + [b["error_capture_rate"] for b in budgets]
 rand_l  = [b["review_fraction"] for b in budgets]
 fig, ax = plt.subplots(figsize=(8,5), facecolor=PAL["bg"]); ax.set_facecolor(PAL["bg"])
-ax.plot(fracs, capture, "o-", color=PAL["primary"], linewidth=2.2, markersize=7, label="Model (entropy-ranked queue)")
+ax.plot(fracs, capture, "o-", color=PAL["primary"], linewidth=2.2, markersize=7, label="Model (least confident first)")
 ax.plot([0]+rand_l, [0]+rand_l, "--", color=PAL["neutral"], linewidth=1.5, label="Random review baseline")
 for b in budgets:
     ax.annotate(f"{b['error_capture_rate']:.0%} (×{b['yield_lift_vs_random']:.1f})",

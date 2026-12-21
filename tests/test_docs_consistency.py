@@ -25,6 +25,16 @@ class DocsMatchArtifactsTests(unittest.TestCase):
         row = f"| **{self.rf['accuracy']:.3f}** | **{self.rf['macro_f1']:.3f}** | **{self.rf['macro_precision']:.3f}** |"
         self.assertIn(row, self.readme)
 
+    def test_review_queue_ranking_is_described_as_confidence(self):
+        """build_review_queue sorts by top class probability; the public text must not say entropy."""
+        section = self.readme.split("### Review queue", 1)[1].split("\n## ", 1)[0]
+        case_page = (ROOT / "web" / "case" / "index.html").read_text(encoding="utf-8")
+        queue_copy = case_page.split('id="queue-title"', 1)[1].split("</section>", 1)[0]
+        for name, text in {"README": section, "case page": queue_copy}.items():
+            with self.subTest(source=name):
+                self.assertNotIn("entropy", text.lower())
+                self.assertIn("confident", text.lower())
+
     def test_review_queue_20_percent(self):
         b = self.budgets[0.2]
         self.assertIn(f"{b['error_capture_rate'] * 100:.1f}%", self.readme)

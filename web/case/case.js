@@ -95,7 +95,7 @@ function render(d) {
         countUp($("q-capture"), b.error_capture_rate, (v) => pct(v, 0));
         $("q-caption").textContent = `${b.captured_errors} of ${errors} misclassifications in ${b.reviewed_samples} reviewed images`;
         document.querySelectorAll("#waffle i").forEach((el, k) => el.classList.toggle("hit", k < b.captured_errors));
-        $("q-bars").innerHTML = bar("Entropy queue", b.review_yield, "#6ee7b7", `${pct(b.review_yield)} of reviews find an error`, 0.3)
+        $("q-bars").innerHTML = bar("Low-confidence queue", b.review_yield, "#6ee7b7", `${pct(b.review_yield)} of reviews find an error`, 0.3)
             + bar("Random", b.random_review_yield, "#8da4c4", `${pct(b.random_review_yield)} · ${b.yield_lift_vs_random.toFixed(1)}× lift`, 0.3);
     };
     $("budget").addEventListener("click", (e) => { const x = e.target.closest("button"); if (x) pick(+x.dataset.i); });

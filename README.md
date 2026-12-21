@@ -14,7 +14,7 @@ Steel surface defect classification on the NEU-CLS dataset, an uncertainty-based
 ### Key results
 
 - **Classifier:** Random Forest on HOG + Gabor + grid features — accuracy 0.939, Macro F1 0.939 on the 360-image NEU-CLS holdout ([benchmark](#model-benchmark)).
-- **Review queue:** reviewing the top 20% highest-entropy samples captures 82% of the classifier's misclassifications (18 of 22) at 4.1× the yield of random review ([details](#review-queue--confidence-based-routing)).
+- **Review queue:** reviewing the 20% of samples with the lowest classifier confidence captures 82% of the classifier's misclassifications (18 of 22) at 4.1× the yield of random review ([details](#review-queue--confidence-based-routing)).
 - **Robustness:** same 360-image holdout; clean Random Forest accuracy 93.89%, dropping to 77.50% under contrast reduction ([reproduction](docs/NEU_CLS_ROBUSTNESS_REPRODUCTION_2026-10-15.md)).
 - **Deep-learning comparison:** fine-tuned ResNet-18 scores 1.000 on the random and the blocked split — read as a saturated benchmark, not production readiness ([comparison](#deep-learning-comparison-october-2026)).
 
@@ -128,7 +128,7 @@ Inclusion has the lowest precision and the highest false-negative cost, so it is
 
 ![Review queue curve](docs/assets/review-queue-curve.png)
 
-Samples are ranked by prediction entropy (high entropy = low confidence = route to human review):
+Samples are ranked by the classifier's top class probability, lowest first, so the least confident predictions go to human review:
 
 | Budget | Samples reviewed | Errors captured | Yield lift vs random |
 |--------|-----------------|-----------------|---------------------|
