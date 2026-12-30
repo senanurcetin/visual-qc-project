@@ -4,9 +4,9 @@ Public pages have route-specific canonical, title, description, Open Graph/Twitt
 
 | Public URL | Social JPEG | Verified source PNG | Source SHA-256 | File size |
 | --- | --- | --- | --- | ---: |
-| https://visual-qc-project-pearl.vercel.app/ | /line/static/seo/visual-qc-social.jpg | docs/assets/visual-qc-dashboard.png | 004c3bcbf8dd9063fcbe495834ce866d478663309c35e47f1e1cecf08a72ca5e | 130788 B |
-| https://visual-qc-project-pearl.vercel.app/case-study | /line/static/seo/visual-qc-social.jpg | docs/assets/visual-qc-dashboard.png | 004c3bcbf8dd9063fcbe495834ce866d478663309c35e47f1e1cecf08a72ca5e | 130788 B |
-| https://visual-qc-project-pearl.vercel.app/rag | /line/static/seo/rag-social.jpg | docs/assets/visual-qc-rag.png | da29694cda3e2e5f1ed0140cb76d7d02fb68c7433cf22ebc3267c9daf5cb6085 | 109462 B |
+| https://visual-qc-project-pearl.vercel.app/ | /line/static/seo/visual-qc-social.jpg | docs/assets/visual-qc-dashboard.png | 67cf79bd92eb70ce2013486bcf973e0ba35843bffb5ed5947d085a6b93032823 | 116586 B |
+| https://visual-qc-project-pearl.vercel.app/case-study | /line/static/seo/visual-qc-social.jpg | docs/assets/visual-qc-dashboard.png | 67cf79bd92eb70ce2013486bcf973e0ba35843bffb5ed5947d085a6b93032823 | 116586 B |
+| https://visual-qc-project-pearl.vercel.app/rag | /line/static/seo/rag-social.jpg | docs/assets/visual-qc-rag.png | 601335d1b365cf119770990b224d3935ef4eb11044b6d5deb5a0f3ca2af168f6 | 96660 B |
 
 ## Interpretation and maintenance
 

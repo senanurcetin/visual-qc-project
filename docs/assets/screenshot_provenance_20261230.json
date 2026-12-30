@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-30",
+  "origin": "local builds of this repository, captured using Chromium Playwright",
+  "files": [
+    {
+      "asset": "docs/assets/visual-qc-dashboard.png",
+      "pixel_size": [
+        1440,
+        900
+      ],
+      "capture_method": "Playwright Chromium capture of this repository running locally; public CDN libraries served from the same npm packages; no editing or overlays",
+      "date": "2026-12-30",
+      "dataset_note": "Simulation HMI; not plant telemetry",
+      "sha256": "67cf79bd92eb70ce2013486bcf973e0ba35843bffb5ed5947d085a6b93032823",
+      "source": "local build of the NEXUSENA rebrand branch"
+    },
+    {
+      "asset": "docs/assets/visual-qc-mobile-375.png",
+      "pixel_size": [
+        375,
+        900
+      ],
+      "capture_method": "Playwright Chromium capture of this repository running locally; public CDN libraries served from the same npm packages; no editing or overlays",
+      "date": "2026-12-30",
+      "dataset_note": "Simulation HMI; not plant telemetry",
+      "sha256": "b5a374eda361ef1649d35ff00d534e4425c2cdbcb984eba2d8d73712e613cece",
+      "source": "local build of the NEXUSENA rebrand branch"
+    },
+    {
+      "asset": "docs/assets/visual-qc-rag.png",
+      "pixel_size": [
+        1440,
+        960
+      ],
+      "capture_method": "Playwright Chromium capture of this repository running locally; public CDN libraries served from the same npm packages; no editing or overlays",
+      "date": "2026-12-30",
+      "dataset_note": "Simulation HMI; not plant telemetry",
+      "sha256": "601335d1b365cf119770990b224d3935ef4eb11044b6d5deb5a0f3ca2af168f6",
+      "source": "local build of the NEXUSENA rebrand branch"
+    }
+  ]
+}
