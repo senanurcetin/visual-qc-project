@@ -152,7 +152,7 @@ body {
 }
 @media (prefers-reduced-motion: reduce) { .btn { transition: none !important; } }
 
-/* NEXUS dashboard tokens, October 2026.
+/* NEXUSENA dashboard tokens, October 2026.
    Changes the actual HTML/CSS of the simulation HMI, not portfolio artwork.
    Meaningful statuses retain their own green/amber/red semantics. */
 :root {

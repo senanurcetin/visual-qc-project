@@ -70,7 +70,7 @@ class BrowserSmokeTests(unittest.TestCase):
         page.get_by_role("button", name="Emergency Stop").click()
         page.wait_for_function("document.getElementById('status_val').textContent === 'ESTOP'", timeout=7000)
         page.get_by_role("button", name="Start Cycle").click()
-        page.wait_for_function("document.getElementById('nexus-command-label').textContent.includes('RESET REQUIRED')", timeout=7000)
+        page.wait_for_function("document.getElementById('nexusena-command-label').textContent.includes('RESET REQUIRED')", timeout=7000)
         self.assertEqual(page.locator("#status_val").inner_text(), "ESTOP")
         page.get_by_role("button", name="Master Reset").click()
         page.wait_for_function("document.getElementById('status_val').textContent === 'PAUSED'", timeout=7000)
@@ -78,10 +78,10 @@ class BrowserSmokeTests(unittest.TestCase):
         page.wait_for_function("document.getElementById('status_val').textContent === 'RUNNING'", timeout=7000)
         self.assertEqual(self.errors, [])
 
-    def test_nexus_mobile_hmi_panels_are_reachable(self):
+    def test_nexusena_mobile_hmi_panels_are_reachable(self):
         page = self.open("/", wait_until="load", viewport={"width": 375, "height": 812},
                          is_mobile=True, has_touch=True)
-        page.locator("#nexus-command-status").wait_for()
+        page.locator("#nexusena-command-status").wait_for()
         page.wait_for_function("!document.getElementById('val_total').hasAttribute('data-loading')", timeout=8000)
         self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), 376)
         for selector in ("#line-twin", "#profitChart", "#oeeChart", "#log-tbody"):

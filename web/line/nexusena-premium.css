@@ -1,4 +1,4 @@
-/* NEXUS / Visual QC — portfolio-grade styling of the ACTUAL simulation HMI.
+/* NEXUSENA / Visual QC — portfolio-grade styling of the ACTUAL simulation HMI.
    Overrides the legacy illustration palette; never changes unit/defect values. */
 :root {
   --bg: #071829 !important;
@@ -27,7 +27,7 @@ body {
   border-radius: 12px;
 }
 .hmi-brand-mark span { border-color: #8f9bff !important; }
-.nexus-vq-wordmark {
+.nexusena-vq-wordmark {
   color: #83c4ff;
   font-size: .66rem;
   font-weight: 780;
@@ -44,8 +44,8 @@ body {
   border: 1px solid #3a729f !important;
   border-radius: 7px !important;
 }
-.nexus-vq-meta { color: #8db7db; font-size: .64rem; letter-spacing: .1em; font-weight: 680; }
-.nexus-vq-label {
+.nexusena-vq-meta { color: #8db7db; font-size: .64rem; letter-spacing: .1em; font-weight: 680; }
+.nexusena-vq-label {
   flex-shrink: 0;
   padding: 11px 23px 3px;
   background: #0b2037;
@@ -55,8 +55,8 @@ body {
   letter-spacing: .14em;
   text-transform: uppercase;
 }
-.nexus-vq-controls-title { background: #0b2037; }
-.nexus-vq-workspace-title { background: #071829; padding-top: 9px; }
+.nexusena-vq-controls-title { background: #0b2037; }
+.nexusena-vq-workspace-title { background: #071829; padding-top: 9px; }
 .header {
   background: #0b2037 !important;
   gap: 10px !important;
@@ -148,7 +148,7 @@ body {
     overflow-y: auto !important;
   }
   body { display: block !important; }
-  .nexus-vq-label { padding: 10px 12px 4px; }
+  .nexusena-vq-label { padding: 10px 12px 4px; }
   .hmi-masthead { padding: 12px; }
   .header { grid-template-columns: repeat(2,minmax(0,1fr)) !important; padding: 9px 11px 13px !important; }
   .control-bar { grid-template-columns: repeat(2,minmax(0,1fr)) !important; padding: 8px 11px 13px !important; }
@@ -191,7 +191,7 @@ body {
 @media (prefers-reduced-motion: reduce) { .kpi-card { transition:none; } }
 
 /* Empty panels are content states, not broken or missing graphs. */
-.nexus-chart-empty {
+.nexusena-chart-empty {
   position:absolute; inset:0; display:flex; align-items:center;
   justify-content:center; text-align:center; padding:16px;
   background:linear-gradient(140deg,rgba(12,37,62,.91),rgba(7,23,41,.9));
@@ -199,14 +199,14 @@ body {
   border-radius:10px; color:#b7d2eb; font-size:.74rem;
   font-weight:650; line-height:1.55; pointer-events:none;
 }
-.nexus-chart-empty[hidden] { display:none!important; }
-.nexus-log-empty td {
+.nexusena-chart-empty[hidden] { display:none!important; }
+.nexusena-log-empty td {
   color:#a8c1db; text-align:center;
   font-family:Inter,sans-serif; font-size:.72rem;
   padding:19px 10px!important;
 }
 @media (max-width:780px) {
-  .nexus-chart-empty { font-size:.69rem; }
+  .nexusena-chart-empty { font-size:.69rem; }
 }
 
 /* Cold-load values are not zero until the simulation confirms them. */
@@ -217,40 +217,40 @@ body {
 }
 
 /* Operator feedback is explicit, not an optimistic fake command confirmation. */
-.nexus-command-status {
+.nexusena-command-status {
   display:flex;align-items:center;gap:9px;
   flex-shrink:0;min-height:30px;padding:6px 20px;
   background:#0b2037;border-bottom:1px solid #274867;
   color:#afcbe5;font-size:.63rem;font-weight:750;letter-spacing:.085em;
 }
-.nexus-command-dot { flex:0 0 7px;width:7px;height:7px;border-radius:50%;background:#a5bfd9; }
-.nexus-command-status[data-state="pending"] { color:#b3d7ff; }
-.nexus-command-status[data-state="pending"] .nexus-command-dot { background:#4ea8ff; }
-.nexus-command-status[data-state="accepted"] { color:#95e8c6; }
-.nexus-command-status[data-state="accepted"] .nexus-command-dot { background:#43c99d; }
-.nexus-command-status[data-state="error"] { color:#ffbdc6; }
-.nexus-command-status[data-state="error"] .nexus-command-dot { background:#f37a88; }
+.nexusena-command-dot { flex:0 0 7px;width:7px;height:7px;border-radius:50%;background:#a5bfd9; }
+.nexusena-command-status[data-state="pending"] { color:#b3d7ff; }
+.nexusena-command-status[data-state="pending"] .nexusena-command-dot { background:#4ea8ff; }
+.nexusena-command-status[data-state="accepted"] { color:#95e8c6; }
+.nexusena-command-status[data-state="accepted"] .nexusena-command-dot { background:#43c99d; }
+.nexusena-command-status[data-state="error"] { color:#ffbdc6; }
+.nexusena-command-status[data-state="error"] .nexusena-command-dot { background:#f37a88; }
 @media(max-width:780px) {
-  .nexus-command-status { padding:9px 12px;min-height:37px;font-size:.6rem;line-height:1.45; }
+  .nexusena-command-status { padding:9px 12px;min-height:37px;font-size:.6rem;line-height:1.45; }
 }
 
 /* A valid request can be an explicit no-op: no green acceptance claim. */
-.nexus-command-status[data-state="ignored"] { color:#f9cf89; }
-.nexus-command-status[data-state="ignored"] .nexus-command-dot { background:#f6b95f; }
+.nexusena-command-status[data-state="ignored"] { color:#f9cf89; }
+.nexusena-command-status[data-state="ignored"] .nexusena-command-dot { background:#f6b95f; }
 
 /* Presentation acceptance: technical metadata must remain legible in
    genuine dashboard captures rather than requiring zoom. */
-.nexus-vq-wordmark { font-size:.75rem; letter-spacing:.16em; }
-.nexus-vq-meta { font-size:.72rem; line-height:1.55; }
-.nexus-vq-label { font-size:.73rem; line-height:1.55; }
+.nexusena-vq-wordmark { font-size:.75rem; letter-spacing:.16em; }
+.nexusena-vq-meta { font-size:.72rem; line-height:1.55; }
+.nexusena-vq-label { font-size:.73rem; line-height:1.55; }
 .kpi-title { font-size:.76rem!important; line-height:1.45; }
-.nexus-command-status { font-size:.72rem; letter-spacing:.065em; line-height:1.5; }
-.nexus-chart-empty { font-size:.78rem; }
-.nexus-log-empty td { font-size:.76rem; }
+.nexusena-command-status { font-size:.72rem; letter-spacing:.065em; line-height:1.5; }
+.nexusena-chart-empty { font-size:.78rem; }
+.nexusena-log-empty td { font-size:.76rem; }
 @media(max-width:780px) {
-  .nexus-vq-wordmark { font-size:.72rem; }
-  .nexus-vq-meta,.nexus-vq-label { font-size:.7rem; }
-  .nexus-command-status { font-size:.7rem; }
+  .nexusena-vq-wordmark { font-size:.72rem; }
+  .nexusena-vq-meta,.nexusena-vq-label { font-size:.7rem; }
+  .nexusena-command-status { font-size:.7rem; }
 }
 
 /* Real 375px HMI capture: avoid overlapping digital-twin HUD chips. */

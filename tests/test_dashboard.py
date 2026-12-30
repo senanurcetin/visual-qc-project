@@ -219,7 +219,7 @@ class DashboardRouteTests(unittest.TestCase):
         self.assertIn(b'id="twin-fallback"', html)
         self.assertIn(b"/line/static/line3d.js", html)
 
-    def test_nexus_hmi_keeps_live_bindings_and_provenance_visible(self):
+    def test_nexusena_hmi_keeps_live_bindings_and_provenance_visible(self):
         page = self.client.get("/")
         self.assertEqual(page.status_code, 200)
         html = page.get_data(as_text=True)
@@ -241,14 +241,14 @@ class DashboardRouteTests(unittest.TestCase):
             with self.subTest(expected=expected):
                 self.assertIn(expected, html)
 
-    def test_nexus_portfolio_quality_design_is_served_by_the_real_hmi(self):
+    def test_nexusena_portfolio_quality_design_is_served_by_the_real_hmi(self):
         html = self.client.get("/").get_data(as_text=True)
-        self.assertIn("NEXUS / QUALITY INTELLIGENCE", html)
-        self.assertIn('href="/line/static/nexus-premium.css"', html)
+        self.assertIn("NEXUSENA / QUALITY INTELLIGENCE", html)
+        self.assertIn('href="/line/static/nexusena-premium.css"', html)
         self.assertIn("PRODUCTION QUALITY KPIs", html)
         self.assertIn("DIGITAL TWIN", html)
         self.assertIn("SIMULATED PRODUCTION LINE", html)
-        response = self.client.get("/line/static/nexus-premium.css")
+        response = self.client.get("/line/static/nexusena-premium.css")
         self.assertEqual(response.status_code, 200)
         css = response.get_data(as_text=True)
         for color in ("#071829", "#4ea8ff", "#8f9bff"):
@@ -271,7 +271,7 @@ class DashboardRouteTests(unittest.TestCase):
         self.assertIn("Waiting for the first simulated profit reading", html)
         self.assertIn("Awaiting simulated production events", html)
         self.assertIn("profitEmpty.hidden = true", html)
-        self.assertIn('id="nexus-command-status"', html)
+        self.assertIn('id="nexusena-command-status"', html)
         self.assertIn("if (!response.ok) throw new Error('Control HTTP '", html)
         self.assertIn("NOT ACCEPTED · CHECK DEMO CONNECTION", html)
         self.assertIn("lastCommandId", html)
@@ -282,7 +282,7 @@ class DashboardRouteTests(unittest.TestCase):
             self.assertIn(f'id="{id}" data-loading="true">—</div>', html)
         self.assertIn("removeAttribute('data-loading')", html)
 
-    def test_nexus_hmi_stylesheet_is_served(self):
+    def test_nexusena_hmi_stylesheet_is_served(self):
         response = self.client.get("/line/static/line3d.css")
         self.assertEqual(response.status_code, 200)
         css = response.get_data(as_text=True)

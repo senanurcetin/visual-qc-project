@@ -8,15 +8,15 @@ HTML_TEMPLATE = """
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NEXUS Visual QC | Simulated Quality Inspection HMI</title>
+    <title>NEXUSENA Visual QC | Simulated Quality Inspection HMI</title>
     <link rel="icon" type="image/svg+xml" href="/line/static/seo/favicon.svg">
     <meta name="description" content="Simulated quality-control production line with a 3D digital twin, separate NEU-CLS vision model evaluation and evidence-backed reporting.">
     <meta name="robots" content="index,follow,max-image-preview:large">
     <meta name="theme-color" content="#071829">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="NEXUS">
+    <meta property="og:site_name" content="NEXUSENA">
     <meta property="og:locale" content="en_US">
-    <meta property="og:title" content="NEXUS Visual QC | Simulated Quality Inspection HMI">
+    <meta property="og:title" content="NEXUSENA Visual QC | Simulated Quality Inspection HMI">
     <meta property="og:description" content="Simulated quality-control production line with a 3D digital twin, separate NEU-CLS vision model evaluation and evidence-backed reporting.">
     <meta property="og:url" content="https://visual-qc-project-pearl.vercel.app/">
     <meta property="og:image" content="https://visual-qc-project-pearl.vercel.app/line/static/seo/visual-qc-social.jpg">
@@ -26,11 +26,11 @@ HTML_TEMPLATE = """
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:alt" content="Simulated Visual QC production-line HMI">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="NEXUS Visual QC | Simulated Quality Inspection HMI">
+    <meta name="twitter:title" content="NEXUSENA Visual QC | Simulated Quality Inspection HMI">
     <meta name="twitter:description" content="Simulated quality-control production line with a 3D digital twin, separate NEU-CLS vision model evaluation and evidence-backed reporting.">
     <meta name="twitter:image" content="https://visual-qc-project-pearl.vercel.app/line/static/seo/visual-qc-social.jpg">
     <link rel="canonical" href="https://visual-qc-project-pearl.vercel.app/">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"NEXUS Visual QC | Simulated Quality Inspection HMI","description":"Simulated quality-control production line with a 3D digital twin, separate NEU-CLS vision model evaluation and evidence-backed reporting.","url":"https://visual-qc-project-pearl.vercel.app/","isPartOf":{"@type":"WebSite","name":"NEXUS","url":"https://visual-qc-project-pearl.vercel.app/"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://visual-qc-project-pearl.vercel.app/line/static/seo/visual-qc-social.jpg"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"NEXUSENA Visual QC | Simulated Quality Inspection HMI","description":"Simulated quality-control production line with a 3D digital twin, separate NEU-CLS vision model evaluation and evidence-backed reporting.","url":"https://visual-qc-project-pearl.vercel.app/","isPartOf":{"@type":"WebSite","name":"NEXUSENA","url":"https://visual-qc-project-pearl.vercel.app/"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://visual-qc-project-pearl.vercel.app/line/static/seo/visual-qc-social.jpg"}}</script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="stylesheet" href="/line/static/line3d.css">
@@ -93,19 +93,19 @@ HTML_TEMPLATE = """
         .kb-box a { color: #a78bfa; } .kb-box .kb-item { margin-bottom: 6px; } .kb-box .kb-note { color: #94a3b8; font-style: italic; }
         .warn-card { border: 1px solid var(--yellow) !important; color: var(--yellow) !important; }
     </style>
-    <link rel="stylesheet" href="/line/static/nexus-premium.css">
+    <link rel="stylesheet" href="/line/static/nexusena-premium.css">
 </head>
 <body>
     <header class="hmi-masthead" aria-label="VisionQC quality control dashboard">
         <div class="hmi-brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
         <div class="hmi-brand-copy">
-            <span class="nexus-vq-wordmark">NEXUS / QUALITY INTELLIGENCE</span>
+            <span class="nexusena-vq-wordmark">NEXUSENA / QUALITY INTELLIGENCE</span>
             <strong>Visual QC <em>Control Center</em></strong>
             <small>Computer vision · Steel surface inspection · Digital twin</small>
         </div>
-        <div class="hmi-brand-meta"><span class="hmi-mode-pill">SIMULATED PRODUCTION LINE</span><span class="nexus-vq-meta">VISION INSPECTION / OPERATIONS</span><span class="hmi-keyboard-hint">Operations / Quality Engineering</span></div>
+        <div class="hmi-brand-meta"><span class="hmi-mode-pill">SIMULATED PRODUCTION LINE</span><span class="nexusena-vq-meta">VISION INSPECTION / OPERATIONS</span><span class="hmi-keyboard-hint">Operations / Quality Engineering</span></div>
     </header>
-    <div class="nexus-vq-label">01 / PRODUCTION QUALITY KPIs</div>
+    <div class="nexusena-vq-label">01 / PRODUCTION QUALITY KPIs</div>
     <div class="header">
         <div class="kpi-card" id="oee_card"><div class="kpi-title">Demo OEE · Simulated</div><div class="kpi-val" id="val_oee" data-loading="true">—</div></div>
         <div class="kpi-card"><div class="kpi-title">Status</div><div id="status_val" class="kpi-val" data-state="INIT" style="color:var(--purple)">INIT</div></div>
@@ -114,7 +114,7 @@ HTML_TEMPLATE = """
         <div class="kpi-card"><div class="kpi-title">Yield OK</div><div class="kpi-val" style="color:var(--green)" id="val_ok" data-loading="true">—</div></div>
         <div class="kpi-card"><div class="kpi-title">Yield NOK</div><div class="kpi-val" style="color:var(--red)" id="val_nok" data-loading="true">—</div></div>
     </div>
-    <div class="nexus-vq-label nexus-vq-controls-title">02 / LINE OPERATIONS &amp; REPORTING</div>
+    <div class="nexusena-vq-label nexusena-vq-controls-title">02 / LINE OPERATIONS &amp; REPORTING</div>
     <div class="control-bar">
         <button class="btn btn-start" onclick="sendCmd('START')">Start Cycle</button>
         <button class="btn btn-pause" onclick="sendCmd('PAUSE')">Pause System</button>
@@ -126,25 +126,25 @@ HTML_TEMPLATE = """
         <a href="/spc" class="btn btn-case-study">SPC Chart</a>
         <a href="/api/export_report" class="btn btn-export">&#x1F4E5; Export Report</a>
     </div>
-    <div class="nexus-command-status" id="nexus-command-status" data-state="ready" role="status" aria-live="polite">
-      <span class="nexus-command-dot" aria-hidden="true"></span><span id="nexus-command-label">SIMULATED LINE CONTROLS READY</span>
+    <div class="nexusena-command-status" id="nexusena-command-status" data-state="ready" role="status" aria-live="polite">
+      <span class="nexusena-command-dot" aria-hidden="true"></span><span id="nexusena-command-label">SIMULATED LINE CONTROLS READY</span>
     </div>
     <div class="data-provenance" role="note" aria-label="Dashboard data provenance">
       <strong>SIMULATED PRODUCTION DATA</strong>
       <span>Line counts, OEE and profit are calculated from the visitor's simulated run. The review queue uses simulated defect events; evaluated NEU-CLS model results are documented separately in the <a href="/case-study">model case study</a>.</span>
       <span id="telemetry-status" role="note" aria-live="off" aria-label="Simulated demo API update status">Awaiting first API response</span>
     </div>
-    <div class="nexus-vq-label nexus-vq-workspace-title">03 / DIGITAL TWIN &amp; QUALITY TELEMETRY</div>
+    <div class="nexusena-vq-label nexusena-vq-workspace-title">03 / DIGITAL TWIN &amp; QUALITY TELEMETRY</div>
     <div class="main-grid">
         <div class="panel video-box" id="line-twin">
             <div class="twin-loading" id="twin-loading">Loading 3D line…</div>
             <img id="twin-fallback" alt="Simulated 2D inspection camera feed" hidden>
         </div>
         <div class="right-col">
-            <div class="panel profit-sec"><div class="section-header">Simulated Net Profit Trend</div><div class="chart-container"><canvas id="profitChart" role="img" aria-label="Simulated session profit trend in US dollars"></canvas><div class="nexus-chart-empty" id="profit-chart-empty" role="status">Waiting for the first simulated profit reading</div></div></div>
+            <div class="panel profit-sec"><div class="section-header">Simulated Net Profit Trend</div><div class="chart-container"><canvas id="profitChart" role="img" aria-label="Simulated session profit trend in US dollars"></canvas><div class="nexusena-chart-empty" id="profit-chart-empty" role="status">Waiting for the first simulated profit reading</div></div></div>
             <div class="panel oee-sec"><div class="section-header">OEE Factors · Simulated Line</div><div class="chart-container"><canvas id="oeeChart" role="img" aria-label="Simulated availability, performance and quality factors as percentages"></canvas></div></div>
             <div class="panel review-sec"><div class="section-header">Review Queue &middot; <a href="/api/review/export.csv" style="color:#a78bfa">corrections CSV</a></div><div class="review-list" id="review-list"><div class="review-empty">No rejected units yet.</div></div></div>
-            <div class="panel log-sec"><div class="section-header">Event Historian</div><div class="log-box"><table class="log-table"><thead><tr><th>Time</th><th>ID</th><th>Result</th></tr></thead><tbody id="log-tbody"><tr class="nexus-log-empty"><td colspan="3">Awaiting simulated production events</td></tr></tbody></table></div></div>
+            <div class="panel log-sec"><div class="section-header">Event Historian</div><div class="log-box"><table class="log-table"><thead><tr><th>Time</th><th>ID</th><th>Result</th></tr></thead><tbody id="log-tbody"><tr class="nexusena-log-empty"><td colspan="3">Awaiting simulated production events</td></tr></tbody></table></div></div>
         </div>
     </div>
 <script>
@@ -231,7 +231,7 @@ HTML_TEMPLATE = """
                 if(tbody && data.recent_logs) {
                     tbody.innerHTML = data.recent_logs.length
                         ? data.recent_logs.map(log => `<tr><td>${esc(log.time)}</td><td>${esc(log.id)}</td><td class="${log.status==='OK'?'text-ok':'text-fail'}">${esc(log.status)}${log.defect ? ' · ' + esc(log.defect).replace(/_/g, ' ') : ''}</td></tr>`).join('')
-                        : '<tr class="nexus-log-empty"><td colspan="3">Awaiting simulated production events</td></tr>';
+                        : '<tr class="nexusena-log-empty"><td colspan="3">Awaiting simulated production events</td></tr>';
                 }
 
                 // Grafik Güncellemeleri
@@ -270,8 +270,8 @@ HTML_TEMPLATE = """
     let lastCommandId = 0;
     async function sendCmd(cmd) {
         const requestId = ++lastCommandId;
-        const indicator = document.getElementById('nexus-command-status');
-        const label = document.getElementById('nexus-command-label');
+        const indicator = document.getElementById('nexusena-command-status');
+        const label = document.getElementById('nexusena-command-label');
         const setStatus = (state, text) => {
             if (requestId !== lastCommandId) return;
             if (indicator) indicator.dataset.state = state;

@@ -1,6 +1,6 @@
 # Visual QC Project
 
-<img align="right" src="docs/assets/nexus-official-midnight.svg" alt="NEXUS — personal brand identity" width="180">
+<img align="right" src="docs/assets/nexusena-official-midnight.svg" alt="NEXUSENA — personal brand identity" width="180">
 
 Steel surface defect classification on the NEU-CLS dataset, an uncertainty-based review queue that routes low-confidence predictions to a human, and a grounded RAG assistant over a steel quality-engineering knowledge base — wrapped in an operator-facing Flask HMI running a **simulated** production line. Built for quality-engineering teams and technical reviewers who want to see how model output turns into reviewable quality decisions.
 
@@ -35,7 +35,7 @@ Steel surface defect classification on the NEU-CLS dataset, an uncertainty-based
 
 Portfolio entry: [senanur-cetin.vercel.app/projects/visual-qc-project](https://senanur-cetin.vercel.app/projects/visual-qc-project)
 
-![Visual QC production HMI: simulated line running, digital twin, quality KPIs and defect event (real browser capture)](docs/assets/visual-qc-dashboard.png)
+![Visual QC HMI: simulated line running, digital twin, quality KPIs and defect event (real browser capture)](docs/assets/visual-qc-dashboard.png)
 
 Short video: [`docs/assets/visual-qc-dashboard.webm`](docs/assets/visual-qc-dashboard.webm)
 
@@ -138,7 +138,7 @@ Samples are ranked by the classifier's top class probability, lowest first, so t
 
 ## AI Engineering Layer — Steel QC Knowledge Assistant (RAG)
 
-![Actual production Visual QC RAG interface (Chromium screenshot)](docs/assets/visual-qc-rag.png) ![Embedding map](docs/assets/rag-embedding-map.png)
+![Visual QC RAG interface (Chromium screenshot of a local build)](docs/assets/visual-qc-rag.png) ![Embedding map](docs/assets/rag-embedding-map.png)
 
 A retrieval-augmented assistant for process questions a quality team asks (*"When is a process out of statistical control?"*, *"How is mill scale removed before painting?"*). Retrieval, scoring and the local Qwen generators run on one laptop GPU; a hosted Nemotron model on NVIDIA NIM (free API tier) is compared as a third generator. Answers on the page are precomputed, so no key ships with it. Full method: [`docs/rag-case-study.md`](docs/rag-case-study.md). Live page: `/rag`.
 
@@ -190,7 +190,7 @@ The operator dashboard renders the simulated inspection line in 3D (Three.js): s
 - **SPC** (`/spc`): p-chart of the reject rate per batch of 10 units with 3-sigma control limits; out-of-control batches are flagged.
 - **Classify an image** (`POST /api/classify`, multipart field `image`): serves the ONNX model exported by `analysis/run_dl_case_study.py --export-onnx` and returns label, calibrated confidence, entropy, a `needs_review` flag and a ranking. Returns 503 with a reason when no model is installed (as on the hosted demo).
 - **Frame sources** (`camera.py`): the 2D feed reads from a `FrameSource` — the simulator, or a looped video with `FRAME_SOURCE=video:/path/clip.mp4`. `python analysis/bench_frames.py` reports p50/p95 latency and fps (simulated source: ~6 ms p50, ~7.7 ms p95, ~165 fps on the dev container).
-- **XLSX session report**: *Export Report* (`/api/export_report`, generator [`report.py`](report.py)) returns 404 until the visitor completes a simulated unit, then a workbook with a Dashboard sheet (units, accepted/rejected, yield and mean OEE as real Excel formulas over the log, with cached values for static viewers), a filtered and conditionally formatted Production Log, a Defect Analysis sheet (six classes, source-linked `COUNTIFS`, percentages and a bar chart; invalid rejection labels fail the export), an accepted-vs-rejected chart with stable NEXUS blue/lavender series, and a **SIMULATED DEMO / NOT REAL PLANT DATA** header. [Workbook tests](tests/test_report_workbook.py) check formulas, chart source, provenance statement and empty-session behaviour.
+- **XLSX session report**: *Export Report* (`/api/export_report`, generator [`report.py`](report.py)) returns 404 until the visitor completes a simulated unit, then a workbook with a Dashboard sheet (units, accepted/rejected, yield and mean OEE as real Excel formulas over the log, with cached values for static viewers), a filtered and conditionally formatted Production Log, a Defect Analysis sheet (six classes, source-linked `COUNTIFS`, percentages and a bar chart; invalid rejection labels fail the export), an accepted-vs-rejected chart with stable NEXUSENA blue/lavender series, and a **SIMULATED DEMO / NOT REAL PLANT DATA** header. [Workbook tests](tests/test_report_workbook.py) check formulas, chart source, provenance statement and empty-session behaviour.
 
 ## CNN Baseline
 
@@ -287,7 +287,7 @@ python -m pip install playwright && python -m playwright install chromium
 E2E_BASE_URL=http://127.0.0.1:8080 E2E_SCREENSHOT_DIR=artifacts/hmi-browser python -m unittest discover -s tests/e2e -p 'test_smoke.py' -v
 ```
 
-It writes `visual-qc-desktop-1440.png` (line running after a simulated rejection) and `visual-qc-mobile-375.png` (twin, charts and historian). The README screenshots were captured this way against the Vercel deployment ([capture record](docs/assets/production_screenshot_provenance_20261014.json)); the WebM video is an older recording.
+It writes `visual-qc-desktop-1440.png` (line running after a simulated rejection) and `visual-qc-mobile-375.png` (twin, charts and historian). The README screenshots were captured from a local build on 30 December 2026 ([capture record](docs/assets/screenshot_provenance_20261230.json)); the WebM video is an older recording.
 
 ## Documentation
 
